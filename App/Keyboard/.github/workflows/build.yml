@@ -1,0 +1,25 @@
+name: Build IPA
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Build
+        run: |
+          xcodebuild -project AutoDrop.xcodeproj -scheme App \
+            -sdk iphoneos -configuration Release \
+            CODE_SIGNING_ALLOWED=NO -derivedDataPath build
+          mkdir Payload
+          cp -r build/Build/Products/Release-iphoneos/App.app Payload/
+          zip -r AutoDrop.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ipa
+          path: AutoDrop.ipa
