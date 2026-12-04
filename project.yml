@@ -1,0 +1,37 @@
+name: AutoDrop
+options:
+  bundleIdPrefix: com.mad
+targets:
+  App:
+    type: application
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources: [App]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.mad.autodrop
+    info:
+      path: App/Info.plist
+      properties:
+        CFBundleDisplayName: AutoDrop
+        UILaunchScreen: {}
+    dependencies:
+      - target: Keyboard
+  Keyboard:
+    type: app-extension
+    platform: iOS
+    deploymentTarget: "14.0"
+    sources: [Keyboard]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.mad.autodrop.keyboard
+    info:
+      path: Keyboard/Info.plist
+      properties:
+        CFBundleDisplayName: AutoDrop
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.keyboard-service
+          NSExtensionPrincipalClass: $(PRODUCT_MODULE_NAME).KeyboardViewController
+          NSExtensionAttributes:
+            IsASCIICapable: true
+            PrefersRightToLeft: false
+            PrimaryLanguage: en-US
+            RequestsOpenAccess: false
